@@ -2,6 +2,7 @@ const path = require('path');
 const config = require('./gulp/config')
 
 module.exports = {
+  mode: 'development',
   entry: config.Path.JS_ENTRY,
   output: {
     path: path.resolve(__dirname, 'dist/js'),
@@ -14,13 +15,13 @@ module.exports = {
     }
   },
   module: {
-    loaders: [
+    rules: [
       {
         test: /\.js$/,
         loader: 'babel-loader',
         exclude: /(node_modules|gulp)/,
-        query: {
-          presets: ['babel-preset-env']
+        options: {
+          presets: ['@babel/preset-env']
         }
       }
     ]
