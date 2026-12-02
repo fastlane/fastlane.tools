@@ -1,7 +1,4 @@
-const merge = require('webpack-merge');
 const config = require('./webpack.config');
-const UglifyJSPlugin = require('uglifyjs-webpack-plugin');
 
-module.exports = merge(config, {
-  plugins: [new UglifyJSPlugin()]
-});
+// Production mode minifies with webpack's built-in Terser.
+module.exports = Object.assign({}, config, { mode: 'production' });
